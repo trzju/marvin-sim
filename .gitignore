@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+assets/robot_usds/
+assets/robot-descriptions-tianji/
+assets/tianji-robot-SDK/
+datasets/
+runs/
+*.hdf5
+*.h5

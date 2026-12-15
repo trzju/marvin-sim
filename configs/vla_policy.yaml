@@ -1,0 +1,33 @@
+# VLA (Vision-Language-Action) Policy & Dataset Pipeline Configuration
+vla:
+  # Supported action_mode:
+  # - "joint_pos_16d": [left_j1..j7 (rad), left_grip (0..1), right_j1..j7 (rad), right_grip (0..1)]
+  # - "ee_delta_16d":  [left_dx,dy,dz,drx,dry,drz,left_pad(0), left_grip, right_dx,dy,dz,drx,dry,drz,right_pad(0), right_grip]
+  # - "ee_delta_14d":  [left_dx,dy,dz,drx,dry,drz, left_grip, right_dx,dy,dz,drx,dry,drz, right_grip]
+  action_mode: "ee_delta_14d"
+  control_freq_hz: 25
+  chunk_horizon: 16
+  execute_horizon: 8
+  temporal_ensemble: true
+  temporal_ensemble_decay: 0.01
+
+  # Scaling limits for normalized [-1, 1] delta actions
+  max_pos_delta_m: 0.04
+  max_rot_delta_rad: 0.12
+
+  cameras:
+    - "head_realsense"
+    - "head_left_camera"
+    - "head_right_camera"
+  image_resize: [224, 224]
+
+  policy_server:
+    protocol: "http_json"
+    endpoint: "http://127.0.0.1:8000/act"
+    timeout_s: 5.0
+
+  dataset:
+    output_dir: "datasets/marvin_bimanual_vla"
+    repo_id: "local/marvin_pro_bimanual_manip"
+    fps: 25
+    save_depth: true

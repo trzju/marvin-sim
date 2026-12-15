@@ -1,0 +1,20 @@
+# Open-RUA (Robot-Use Agent) Unified Harness & Hybrid VLA Configuration
+rua:
+  integration_name: "marvin_pro_isaaclab"
+  server:
+    host: "127.0.0.1"
+    port: 18760
+  # Tool profiles following Open-RUA (uni-robot-agent):
+  # - "direct": observation + 3D localization + bimanual grasp/place/handover/move primitives
+  # - "hybrid": observation + 3D localization + bounded VLA `actor_act` policy execution + episode lifecycle
+  # - "full":   both direct primitives and hybrid VLA `actor_act`
+  default_tool_profile: "full"
+  episode_timeout_s: 600
+  control_dt_s: 0.04   # 25 Hz (4 physics substeps @ 100 Hz)
+
+  hybrid_actor:
+    profile_name: "marvin_pro_bimanual_vla"
+    default_steps: 25
+    max_steps_per_call: 100
+    vla_endpoint: "http://127.0.0.1:8000/act"
+    fallback_to_scripted_policy: true

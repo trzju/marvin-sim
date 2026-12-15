@@ -1,0 +1,95 @@
+# Tianji Marvin Pro Bimanual Configuration (aligned with fiveages-sim/robot_usds & robot-descriptions-tianji)
+robot:
+  name: "Marvin_Pro"
+  usd_rel_path: "robot_usds/manipulators/Tianji/Marvin_Pro/Marvin_Pro.usda"
+  # Supported arm variants in Marvin_Pro.usda: "M6_CCS" or "M6S_Lite_CCS"
+  arm_variant_left: "M6_CCS"
+  arm_variant_right: "M6_CCS"
+  ee_variant: "Marvin_Gripper"
+  usd_variants:
+    Physics: "physx"
+    Arm_Left: "M6_CCS"
+    Arm_Right: "M6_CCS"
+    ROS: "none"       # Set to "enable" only when bridging native OmniGraph ROS 2 nodes
+    Robot: "robot"
+    Sensor: "sensors"
+  base_init_pos: [0.0, 0.0, 0.0]
+  base_init_rot_wxyz: [1.0, 0.0, 0.0, 0.0]
+
+  # Mount transforms on /Marvin_Pro/base_link/arm_base (meters, quaternion wxyz)
+  mounts:
+    left_mount:
+      pos: [0.0, 0.026, 1.121]
+      quat_wxyz: [0.70710678, -0.70710678, 0.0, 0.0]
+    right_mount:
+      pos: [0.0, -0.026, 1.121]
+      quat_wxyz: [0.70710678, 0.70710678, 0.0, 0.0]
+
+  # Actuated joints
+  left_arm_joints:
+    - "left_joint1"
+    - "left_joint2"
+    - "left_joint3"
+    - "left_joint4"
+    - "left_joint5"
+    - "left_joint6"
+    - "left_joint7"
+  right_arm_joints:
+    - "right_joint1"
+    - "right_joint2"
+    - "right_joint3"
+    - "right_joint4"
+    - "right_joint5"
+    - "right_joint6"
+    - "right_joint7"
+  gripper_joints:
+    left: "left_gripper_joint"     # right finger uses PhysxMimicJointAPI (gearing = -1)
+    right: "right_gripper_joint"
+
+  # Ready posture above tabletop workspace (radians)
+  home_joint_pos:
+    left_arm: [0.25, -0.55, 0.0, -1.35, 0.0, -0.45, 0.0]
+    right_arm: [-0.25, -0.55, 0.0, -1.35, 0.0, -0.45, 0.0]
+
+  # Prismatic Marvin Gripper stroke [0.0, 0.05] m per finger
+  # Normalized opening in [0.0 (closed), 1.0 (open)] maps linearly between close_pos and open_pos
+  gripper:
+    lower_limit_m: 0.0
+    upper_limit_m: 0.05
+    open_pos_m: 0.045
+    close_pos_m: 0.0
+    max_effort_n: 30.0
+
+cameras:
+  head_realsense:
+    prim_rel_path: "base_link/head_realsense/head_realsense"
+    mount_pos_in_base: [0.093443, 0.000075, 1.260600]
+    mount_quat_wxyz_in_base: [0.27059805, -0.65328145, 0.65328145, -0.27059805]
+    width: 640
+    height: 480
+    focal_length_mm: 18.147562
+    horizontal_aperture_mm: 24.95
+    vertical_aperture_mm: 13.936
+    data_types: ["rgb", "distance_to_image_plane"]
+  head_left_camera:
+    prim_rel_path: "base_link/head_left_camera/head_left_camera"
+    mount_pos_in_base: [0.072627, 0.029989, 1.240600]
+    mount_quat_wxyz_in_base: [0.27059805, -0.65328145, 0.65328145, -0.27059805]
+    width: 640
+    height: 480
+    data_types: ["rgb"]
+  head_right_camera:
+    prim_rel_path: "base_link/head_right_camera/head_right_camera"
+    mount_pos_in_base: [0.072627, -0.029978, 1.240600]
+    mount_quat_wxyz_in_base: [0.27059805, -0.65328145, 0.65328145, -0.27059805]
+    width: 640
+    height: 480
+    data_types: ["rgb"]
+
+workspace:
+  table_center: [0.52, 0.0, 0.74]
+  table_size: [0.70, 1.10, 0.04]
+  safe_ee_bounds:
+    x: [0.22, 0.82]
+    y: [-0.52, 0.52]
+    z: [0.74, 1.32]
